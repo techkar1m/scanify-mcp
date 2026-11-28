@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Hosted Scanify MCP server over Streamable HTTP (stateless), for clients that
-// connect to a URL instead of running `npx scanify-mcp`, and for pay-per-call
+// connect to a URL instead of running the local stdio server, and for pay-per-call
 // proxies such as xpay that sit in front of a URL.
 //
 //   PORT=3002 node src/http.js         POST /mcp, GET /health
@@ -158,7 +158,7 @@ export function createHttpHandler({
     else {
       return rpcError(res, 401, token
         ? 'That Bearer token is not a Scanify key. Leave it out to use the free checks, or get a key at https://scanify.to/app#/developers'
-        : 'Free hosted checks are not available right now. Run it locally with no key: npx -y scanify-mcp');
+        : 'Free hosted checks are not available right now. For local setup, see https://scanify.to/developers/agents#local-install');
     }
 
     let body;

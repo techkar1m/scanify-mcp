@@ -134,7 +134,7 @@ test('without a partner key there is no free tier', async () => {
   const base = await start({ proxyToken: '', partnerKey: '' });
   const r = await fetch(base + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }) });
   assert.equal(r.status, 401);
-  assert.match((await r.json()).error.message, /npx -y scanify-mcp/);
+  assert.match((await r.json()).error.message, /developers\/agents#local-install/);
 });
 
 test('health says which ways in are on', async () => {

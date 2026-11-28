@@ -2,7 +2,7 @@
 // Scanify MCP server: safety checks an AI agent runs before it opens a link,
 // signs in, or pays. Talks to the Scanify API (https://scanify.to/developers).
 //
-//   npx -y scanify-mcp              (stdio)
+//   node src/index.js              (stdio, after npm ci)
 //   SCANIFY_API_KEY=sk_...          optional, raises the limits
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';

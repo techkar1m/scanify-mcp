@@ -44,27 +44,23 @@ In Claude Code: `claude mcp add --transport http scanify https://mcp.scanify.to/
 
 Without a key, each user gets 50 link checks and 10 page checks a day. A [free key](https://scanify.to/app#/developers) gives 1,000 checks a month; send it as `Authorization: Bearer sfy_...`.
 
-### Or run it locally
+### Run it locally
 
-**Claude Code**
+Install Git and Node.js 22 or later, then run:
 
+```sh
+git clone https://github.com/techkar1m/scanify-mcp.git
+cd scanify-mcp
+npm ci
 ```
-claude mcp add scanify -- npx -y scanify-mcp
+
+From the same folder, print the MCP configuration with the absolute paths for your computer:
+
+```sh
+node -p "JSON.stringify({mcpServers:{scanify:{command:process.execPath,args:[require.resolve('./src/index.js')]}}},null,2)"
 ```
 
-**Claude Desktop, Cursor, Windsurf and other clients** (`mcpServers` in the client's config file)
-
-```json
-{
-  "mcpServers": {
-    "scanify": {
-      "command": "npx",
-      "args": ["-y", "scanify-mcp"],
-      "env": { "SCANIFY_API_KEY": "optional" }
-    }
-  }
-}
-```
+Add the printed `scanify` entry to your client's `mcpServers` settings and reconnect. Ask it to use `check_link` on `https://example.com` to confirm the connection. For higher limits, add your own `SCANIFY_API_KEY` to the entry's `env` object.
 
 ## Running the hosted server yourself
 
