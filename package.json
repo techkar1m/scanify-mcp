@@ -1,0 +1,50 @@
+{
+  "name": "scanify-mcp",
+  "version": "0.1.0",
+  "description": "Link and page safety checks for AI agents, as an MCP server: check a link before opening it, and check a page before typing a password or card details into it. Links are never shared with third-party scanners.",
+  "license": "MIT",
+  "author": "Karim Al Anani",
+  "homepage": "https://scanify.to/developers/agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techkar1m/scanify-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/techkar1m/scanify-mcp/issues"
+  },
+  "mcpName": "io.github.techkar1m/scanify",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "phishing",
+    "url-scanner",
+    "link-checker",
+    "security",
+    "scam"
+  ],
+  "type": "module",
+  "bin": {
+    "scanify-mcp": "src/index.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "src/index.js",
+    "src/api.js",
+    "src/format.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "start:http": "node src/http.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
