@@ -93,6 +93,10 @@ Not opened: it carries a "token" parameter, so opening it could use it up. Only 
 
 The full API, response fields and limits are documented at [scanify.to/developers/agents](https://scanify.to/developers/agents).
 
+## Author
+
+Built and maintained by [Karim Al Anani](https://scanify.to/about), founder of [Scanify](https://scanify.to).
+
 ## Licence
 
 MIT
